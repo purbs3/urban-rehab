@@ -1,0 +1,36 @@
+[
+    {
+        "code": "PT-NEURO-001",
+        "name": "PNF D1 Flexion Pattern (Upper Limb)",
+        "category": "Neuro-Rehab",
+        "bodyPart": "Shoulder & Upper Limb",
+        "targetCondition": "Stroke Recovery",
+        "difficulty": "Medium",
+        "instructions": [
+            "मरीज को पीठ के बल सीधा लेटने को कहें।",
+            "हाथ को नीचे, बाहर और आंतरिक रोटेशन (Internal Rotation) की स्थिति से शुरू करें (मुट्ठी बंद)।",
+            "धीरे-धीरे हाथ को ऊपर, अंदर और बाहरी रोटेशन (External Rotation) की तरफ ले जाएं, उंगलियों को खोलते हुए जैसे चेहरा ढक रहे हों।",
+            "गतिविधि के दौरान मरीज की आंखों को हाथ का पीछा करने को कहें (Visual Cueing)।"
+        ],
+        "defaultSets": 3,
+        "defaultReps": 10,
+        "youtubeVideoId": "dQw4w9WgXcQ"
+    },
+    {
+        "code": "PT-MSK-002",
+        "name": "McKenzie Extension in Lying",
+        "category": "MSK Rehab",
+        "bodyPart": "Lumbar Spine",
+        "targetCondition": "Sciatica / Disc Herniation",
+        "difficulty": "Easy",
+        "instructions": [
+            "पेट के बल (Prone position) सीधे लेट जाएं।",
+            "अपने हाथों को कंधों के नीचे रखें जैसे पुश-अप की स्थिति में रखते हैं।",
+            "कमर के निचले हिस्से को ढीला छोड़ते हुए, हाथों के बल केवल ऊपरी शरीर को ऊपर उठाएं।",
+            "शीर्ष पर 2 सेकंड रुकें, फिर धीरे-धीरे नीचे आएं। कूल्हे जमीन से नहीं उठने चाहिए।"
+        ],
+        "defaultSets": 3,
+        "defaultReps": 10,
+        "youtubeVideoId": "dQw4w9WgXcQ"
+    }
+]
