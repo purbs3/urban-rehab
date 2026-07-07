@@ -34,7 +34,7 @@ export default function AdminAssignPanel() {
             }
         }
         fetchLibrary();
-    } [], []);
+    }, []);
 
     // जब थेरेपिस्ट कोई एक्सरसाइज चुने, तो डिफॉल्ट सेट्स/रेप्स ऑटो-फिल हो जाएं
     const handleExerciseChange = (id: string) => {

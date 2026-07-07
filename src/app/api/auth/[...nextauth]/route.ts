@@ -92,7 +92,7 @@ export const authOptions = {
         error: "/login",
     },
     session: {
-        strategy: "jwt",
+        strategy: "jwt" as const,
         maxAge: 7 * 24 * 60 * 60, // 7 दिनों का सेशन लॉग-इन रहेगा
     },
     secret: process.env.NEXTAUTH_SECRET,

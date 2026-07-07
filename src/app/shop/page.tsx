@@ -367,10 +367,7 @@ export default function ShopPage() {
                 )}
 
                 {/* 🟢 Context-Connected Cart Drawer */}
-                <CartDrawer
-                    isOpen={isCartOpen}
-                    onClose={() => setIsCartOpen(false)}
-                />
+                <CartDrawer />
             </section>
 
             <Footer />

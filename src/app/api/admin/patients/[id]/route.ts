@@ -4,11 +4,17 @@ import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 
 // ─── PUT: मरीज का प्रोफाइल या B2B स्टेटस अपडेट करना ───
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(
+    request: NextRequest,
+    { params }: { params: Promise<{ id: string }> } // 🟢 Promise जोड़ा गया
+) {
     try {
         const body = await request.json();
         const { name, mobile, b2bPartner } = body;
-        const patientId = parseInt(params.id);
+
+        // 🟢 Params को await किया गया (Next.js 15 का नियम)
+        const resolvedParams = await params;
+        const patientId = parseInt(resolvedParams.id);
 
         if (isNaN(patientId)) {
             return NextResponse.json({ error: "अमान्य मरीज आईडी।" }, { status: 400 });
@@ -32,9 +38,14 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
 }
 
 // ─── DELETE: मरीज का रिकॉर्ड हटाना (Cascade से असाइनमेंट भी हट जाएंगे) ───
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(
+    request: NextRequest,
+    { params }: { params: Promise<{ id: string }> } // 🟢 Promise जोड़ा गया
+) {
     try {
-        const patientId = parseInt(params.id);
+        // 🟢 Params को await किया गया
+        const resolvedParams = await params;
+        const patientId = parseInt(resolvedParams.id);
 
         if (isNaN(patientId)) {
             return NextResponse.json({ error: "अमान्य मरीज आईडी।" }, { status: 400 });
