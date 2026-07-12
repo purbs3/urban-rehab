@@ -17,7 +17,7 @@ export default function PaymentGateway({ amount, orderId, patientName, onSuccess
 
     // आपकी असली UPI ID यहाँ आएगी
     const upiId = "urbanrehab@ybl";
-    const merchantName = "Urban Rehab NPRC";
+    const merchantName = "Urban Rehab";
 
     // 🔗 डायनामिक UPI लिंक (QR और मोबाइल बटन दोनों के लिए)
     const upiLink = `upi://pay?pa=${upiId}&pn=${encodeURIComponent(merchantName)}&tr=${orderId}&am=${amount}&cu=INR`;
