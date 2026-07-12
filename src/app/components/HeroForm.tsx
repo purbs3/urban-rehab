@@ -230,8 +230,8 @@ export default function HeroForm() {
                   type="button"
                   onClick={() => updateData("mode", opt.value)}
                   className={`flex flex-col items-center gap-1.5 py-4 rounded-xl border text-xs font-semibold transition-all ${formData.mode === opt.value
-                      ? "border-gold-400/60 bg-gold-400/10 text-gold-300 shadow-sm shadow-gold-400/10"
-                      : "border-navy-600/40 bg-white/[0.03] text-navy-300 hover:border-navy-500/60 hover:bg-white/[0.05]"
+                    ? "border-gold-400/60 bg-gold-400/10 text-gold-300 shadow-sm shadow-gold-400/10"
+                    : "border-navy-600/40 bg-white/[0.03] text-navy-300 hover:border-navy-500/60 hover:bg-white/[0.05]"
                     }`}
                 >
                   {opt.icon}
@@ -269,22 +269,22 @@ export default function HeroForm() {
           </div>
         )}
 
-        {/* ─── STEP 3: Calendar & Slots ─── */}
+        {/* ─── STEP 3: Calendar & Slots (Responsive) ─── */}
         {step === 3 && (
-          <div className="space-y-4 fade-in">
+          <div className="space-y-4 fade-in w-full max-w-lg mx-auto">
             {/* Dates Horizontal Scroll */}
-            <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+            <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
               {next7Days.map((day) => (
                 <button
                   key={day.fullDate}
                   onClick={() => { updateData("selectedDate", day.fullDate); updateData("selectedTime", ""); }}
-                  className={`shrink-0 w-[4.5rem] h-[5rem] rounded-xl border flex flex-col items-center justify-center transition-all ${formData.selectedDate === day.fullDate
-                      ? "bg-gold-400 border-gold-400 text-navy-900 shadow-md shadow-gold-400/20"
+                  className={`shrink-0 w-16 h-20 sm:w-20 sm:h-24 rounded-xl border flex flex-col items-center justify-center transition-all ${formData.selectedDate === day.fullDate
+                      ? "bg-gold-400 border-gold-400 text-navy-900 shadow-lg shadow-gold-400/20"
                       : "bg-white/[0.03] border-navy-600/40 text-navy-300 hover:border-navy-500/60"
                     }`}
                 >
-                  <span className="text-[10px] font-bold uppercase tracking-wider mb-1">{day.dayName}</span>
-                  <span className="text-xl font-extrabold">{day.dateNum}</span>
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider mb-1">{day.dayName}</span>
+                  <span className="text-lg sm:text-xl font-extrabold">{day.dateNum}</span>
                 </button>
               ))}
             </div>
@@ -295,18 +295,19 @@ export default function HeroForm() {
                 Syncing slots...
               </div>
             ) : (
-              <div className="space-y-4 h-48 overflow-y-auto pr-2 custom-scrollbar">
+              <div className="space-y-6 h-[40vh] sm:h-64 overflow-y-auto pr-2 custom-scrollbar">
                 {(Object.keys(availableSlots) as Array<keyof typeof availableSlots>).map(period => (
                   availableSlots[period].length > 0 && (
                     <div key={period}>
-                      <h4 className="text-[10px] font-extrabold text-navy-400 uppercase tracking-widest mb-2 capitalize">{period}</h4>
-                      <div className="grid grid-cols-3 gap-2">
+                      <h4 className="text-[10px] font-extrabold text-navy-400 uppercase tracking-widest mb-3 capitalize">{period}</h4>
+                      {/* Responsive Grid: Mobile mein 3 columns, tablet+ mein 4 */}
+                      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                         {availableSlots[period].map(slot => (
                           <button
                             key={slot.time}
                             disabled={!slot.available}
                             onClick={() => updateData("selectedTime", slot.time)}
-                            className={`py-2 rounded-lg text-[11px] font-bold border transition-all ${formData.selectedTime === slot.time
+                            className={`py-2.5 rounded-lg text-[11px] font-bold border transition-all ${formData.selectedTime === slot.time
                                 ? "bg-gold-400 border-gold-400 text-navy-900 shadow-md"
                                 : slot.available
                                   ? "bg-white/[0.03] border-navy-500/40 text-white hover:border-gold-400/50"
@@ -324,7 +325,6 @@ export default function HeroForm() {
             )}
           </div>
         )}
-
         {/* Error Handling */}
         {error && (
           <div className="flex items-center gap-2 bg-red-500/15 border border-red-400/30 rounded-xl px-4 py-2.5 text-red-300 text-xs mt-3">

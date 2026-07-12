@@ -63,7 +63,7 @@ export default function PaymentGateway({ amount, orderId, patientName, onSuccess
                 key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID, // Frontend Key
                 amount: orderData.order.amount,
                 currency: orderData.order.currency,
-                name: "Urban Rehab NPRC",
+                name: "Urban Rehab",
                 description: "Physiotherapy Consultation",
                 image: "/urban-rehab-logo.png", // आपका लोगो
                 order_id: orderData.order.id, // बैकएंड से मिली हुई ID
@@ -152,7 +152,7 @@ export default function PaymentGateway({ amount, orderId, patientName, onSuccess
                                         level={"Q"}
                                     />
                                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-white p-1 rounded-md shadow-md">
-                                        <img src="/logo.png" className="w-8 h-8 object-contain" alt="Logo" />
+                                        <img src="/urban-rehab-logo.png" className="w-8 h-8 object-contain" alt="Logo" />
                                     </div>
                                 </div>
                                 <p className="text-sm font-bold text-navy-900">Scan to pay <span className="text-emerald-600 text-lg">₹{amount}</span></p>
