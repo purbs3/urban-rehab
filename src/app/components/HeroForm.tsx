@@ -269,57 +269,51 @@ export default function HeroForm() {
           </div>
         )}
 
-        {/* ─── STEP 3: Calendar & Slots (Fully Responsive) ─── */}
+        {/* ─── STEP 3: Calendar & Slots (Fixed Responsive) ─── */}
         {step === 3 && (
-          <div className="space-y-6 fade-in w-full max-w-lg mx-auto">
+          <div className="w-full max-w-lg mx-auto fade-in overflow-hidden px-2">
 
-            {/* Dates Horizontal Scroll - Mobile-optimized edge-to-edge */}
-            <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide -mx-4 px-4 sm:mx-0 sm:px-0">
+            {/* Dates Horizontal Scroll - Now strictly contained */}
+            <div className="flex flex-row flex-nowrap gap-2 overflow-x-auto pb-4 scrollbar-hide w-full">
               {next7Days.map((day) => (
                 <button
                   key={day.fullDate}
                   onClick={() => { updateData("selectedDate", day.fullDate); updateData("selectedTime", ""); }}
-                  className={`shrink-0 w-16 h-20 sm:w-20 sm:h-24 rounded-2xl border flex flex-col items-center justify-center transition-all duration-300 ${formData.selectedDate === day.fullDate
-                      ? "bg-gold-400 border-gold-400 text-navy-900 shadow-lg shadow-gold-400/20 scale-[1.02]"
+                  className={`flex-shrink-0 w-16 h-20 sm:w-20 sm:h-24 rounded-2xl border flex flex-col items-center justify-center transition-all duration-300 ${formData.selectedDate === day.fullDate
+                      ? "bg-gold-400 border-gold-400 text-navy-900 shadow-lg scale-[1.02]"
                       : "bg-white/[0.03] border-navy-600/40 text-navy-300 hover:border-navy-500/60"
                     }`}
                 >
-                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider mb-1">{day.dayName}</span>
-                  <span className="text-lg sm:text-xl font-extrabold">{day.dateNum}</span>
+                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">{day.dayName}</span>
+                  <span className="text-lg sm:text-xl font-extrabold mt-1">{day.dateNum}</span>
                 </button>
               ))}
             </div>
 
             {/* Slots Section */}
             {loading ? (
-              <div className="py-12 text-center text-sm text-gold-400 flex flex-col items-center">
-                <svg className="animate-spin h-8 w-8 mb-3" fill="none" viewBox="0 0 24 24">
-                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-                Syncing available slots...
-              </div>
+              <div className="py-8 text-center text-sm text-gold-400">Syncing slots...</div>
             ) : (
-              <div className="space-y-6 max-h-[320px] overflow-y-auto pr-2 custom-scrollbar">
+              <div className="space-y-6 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
                 {(Object.keys(availableSlots) as Array<keyof typeof availableSlots>).map(period => (
                   availableSlots[period].length > 0 && (
-                    <div key={period} className="animate-in fade-in slide-in-from-bottom-2 duration-500">
+                    <div key={period}>
                       <h4 className="text-[10px] font-extrabold text-navy-400 uppercase tracking-widest mb-3 capitalize">
                         {period}
                       </h4>
 
-                      {/* Responsive Grid: Mobile mein 3, Tablet+ mein 4 columns */}
-                      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                      {/* Responsive Grid: Fixed gap and width */}
+                      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
                         {availableSlots[period].map(slot => (
                           <button
                             key={slot.time}
                             disabled={!slot.available}
                             onClick={() => updateData("selectedTime", slot.time)}
-                            className={`py-3 rounded-lg text-[11px] sm:text-[12px] font-bold border transition-all duration-200 active:scale-95 ${formData.selectedTime === slot.time
-                                ? "bg-gold-400 border-gold-400 text-navy-900 shadow-md ring-2 ring-gold-400/20"
+                            className={`py-2.5 rounded-lg text-[11px] sm:text-[12px] font-bold border transition-all ${formData.selectedTime === slot.time
+                                ? "bg-gold-400 border-gold-400 text-navy-900"
                                 : slot.available
-                                  ? "bg-white/[0.03] border-navy-500/40 text-white hover:border-gold-400/50 hover:bg-navy-800/30"
-                                  : "bg-transparent border-navy-800/50 text-navy-700 cursor-not-allowed opacity-50"
+                                  ? "bg-white/[0.03] border-navy-500/40 text-white"
+                                  : "bg-transparent border-navy-800/50 text-navy-700 cursor-not-allowed opacity-40"
                               }`}
                           >
                             {slot.time}
