@@ -58,9 +58,9 @@ export default function LoginPage() {
                 <div className="text-center mb-8">
                     <a href="/" className="inline-block">
                         <img
-                            src="/logo.png"
+                            src="/urban-rehab-logo.png"
                             alt="Urban Rehab Logo"
-                            className="h-16 mx-auto object-contain brightness-150 contrast-125 drop-shadow-[0_0_15px_rgba(255,255,255,0.15)]"
+                            className="h-21 mx-auto object-contain brightness-130 contrast-45 drop-shadow-[0_0_15px_rgba(255,255,255,0.15)]"
                         />
                     </a>
                     <h1 className="mt-6 text-2xl font-extrabold font-serif text-white">Welcome Back</h1>
