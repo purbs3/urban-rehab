@@ -269,51 +269,51 @@ export default function HeroForm() {
           </div>
         )}
 
-        {/* ─── STEP 3: Calendar & Slots (Fixed Responsive) ─── */}
+        {/* ─── STEP 3: Optimized Responsive Calendar & Slots ─── */}
         {step === 3 && (
-          <div className="w-full max-w-lg mx-auto fade-in overflow-hidden px-2">
+          <div className="w-full max-w-sm mx-auto px-1 fade-in">
 
-            {/* Dates Horizontal Scroll - Now strictly contained */}
-            <div className="flex flex-row flex-nowrap gap-2 overflow-x-auto pb-4 scrollbar-hide w-full">
+            {/* Dates Horizontal Scroll - Optimized for Mobile */}
+            <div className="flex gap-2 overflow-x-auto pb-6 scrollbar-hide -mx-2 px-2">
               {next7Days.map((day) => (
                 <button
                   key={day.fullDate}
                   onClick={() => { updateData("selectedDate", day.fullDate); updateData("selectedTime", ""); }}
-                  className={`flex-shrink-0 w-16 h-20 sm:w-20 sm:h-24 rounded-2xl border flex flex-col items-center justify-center transition-all duration-300 ${formData.selectedDate === day.fullDate
-                      ? "bg-gold-400 border-gold-400 text-navy-900 shadow-lg scale-[1.02]"
-                      : "bg-white/[0.03] border-navy-600/40 text-navy-300 hover:border-navy-500/60"
+                  className={`flex-shrink-0 w-[60px] h-[75px] rounded-xl border flex flex-col items-center justify-center transition-all ${formData.selectedDate === day.fullDate
+                    ? "bg-gold-400 border-gold-400 text-navy-900 shadow-lg scale-105"
+                    : "bg-navy-900/40 border-navy-700 text-navy-400"
                     }`}
                 >
-                  <span className="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">{day.dayName}</span>
-                  <span className="text-lg sm:text-xl font-extrabold mt-1">{day.dateNum}</span>
+                  <span className="text-[14px] font-bold uppercase tracking-wider">{day.dayName}</span>
+                  <span className="text-lg font-extrabold">{day.dateNum}</span>
                 </button>
               ))}
             </div>
 
             {/* Slots Section */}
             {loading ? (
-              <div className="py-8 text-center text-sm text-gold-400">Syncing slots...</div>
+              <div className="py-6 text-center text-xs text-gold-400">Syncing slots...</div>
             ) : (
-              <div className="space-y-6 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+              <div className="space-y-4 max-h-[300px] overflow-y-auto pr-1 custom-scrollbar">
                 {(Object.keys(availableSlots) as Array<keyof typeof availableSlots>).map(period => (
                   availableSlots[period].length > 0 && (
                     <div key={period}>
-                      <h4 className="text-[10px] font-extrabold text-navy-400 uppercase tracking-widest mb-3 capitalize">
+                      <h4 className="text-[9px] font-extrabold text-navy-500 uppercase tracking-widest mb-2 pl-1">
                         {period}
                       </h4>
 
-                      {/* Responsive Grid: Fixed gap and width */}
-                      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                      {/* Single Column on very small phones, 2 columns on larger phones */}
+                      <div className="grid grid-cols-2 gap-2">
                         {availableSlots[period].map(slot => (
                           <button
                             key={slot.time}
                             disabled={!slot.available}
                             onClick={() => updateData("selectedTime", slot.time)}
-                            className={`py-2.5 rounded-lg text-[11px] sm:text-[12px] font-bold border transition-all ${formData.selectedTime === slot.time
-                                ? "bg-gold-400 border-gold-400 text-navy-900"
-                                : slot.available
-                                  ? "bg-white/[0.03] border-navy-500/40 text-white"
-                                  : "bg-transparent border-navy-800/50 text-navy-700 cursor-not-allowed opacity-40"
+                            className={`w-full py-2.5 rounded-lg text-[10px] font-bold border transition-all ${formData.selectedTime === slot.time
+                              ? "bg-gold-400 border-gold-400 text-navy-900 shadow-md"
+                              : slot.available
+                                ? "bg-navy-900/30 border-navy-700 text-navy-200"
+                                : "bg-transparent border-navy-800/30 text-navy-800 cursor-not-allowed"
                               }`}
                           >
                             {slot.time}
