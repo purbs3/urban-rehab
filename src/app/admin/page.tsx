@@ -119,11 +119,14 @@ export default function AdminDashboard() {
                             <div className="p-6 border-b border-navy-100 flex items-center justify-between">
                                 <h3 className="text-navy-900 font-extrabold text-lg font-serif">Active Patients</h3>
                                 <div className="flex gap-2 bg-navy-50 p-1 rounded-lg border border-navy-100">
-                                    <button onClick={() => setActiveTab("all")} className={`px-4 py-1.5 rounded-md text-xs font-bold transition-all ${activeTab === "all" ? "bg-white text-navy-900 shadow-sm" : "text-navy-500 hover:text-navy-700"}`}>
+                                    <button onClick={() => setActiveTab("all")} className={`flex items-center gap-1.5 px-4 py-1.5 rounded-md text-xs font-bold transition-all ${activeTab === "all" ? "bg-white text-navy-900 shadow-sm" : "text-navy-500 hover:text-navy-700"}`}>
+                                        <svg className={`w-3.5 h-3.5 ${activeTab === "all" ? "text-navy-900" : "text-navy-400"}`} fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                                        </svg>
                                         All
                                     </button>
                                     <button onClick={() => setActiveTab("turf_arena")} className={`flex items-center gap-1.5 px-4 py-1.5 rounded-md text-xs font-bold transition-all ${activeTab === "turf_arena" ? "bg-white text-navy-900 shadow-sm" : "text-navy-500 hover:text-navy-700"}`}>
-                                        <svg className="w-3.5 h-3.5 text-gold-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                                        <svg className={`w-3.5 h-3.5 ${activeTab === "turf_arena" ? "text-gold-500" : "text-navy-400"}`} fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                                             <circle cx="12" cy="12" r="10" />
                                             <path strokeLinecap="round" strokeLinejoin="round" d="M12 22v-4m0-16v4M2 12h4m16 0h-4m-3.172-4.828l-2.828 2.828m-4-2.828l2.828 2.828m0 4l-2.828 2.828m4-2.828l2.828 2.828" />
                                         </svg>
@@ -132,11 +135,22 @@ export default function AdminDashboard() {
                                 </div>
                             </div>
 
-                            <div className="overflow-x-auto">
+                            <div className="overflow-x-auto min-h-[300px]">
                                 {loading ? (
-                                    <div className="p-12 text-center text-sm text-navy-400">Loading patients database...</div>
+                                    <div className="flex flex-col items-center justify-center h-[300px] text-navy-400">
+                                        <svg className="animate-spin w-8 h-8 mb-4 text-gold-500" fill="none" viewBox="0 0 24 24">
+                                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                        </svg>
+                                        <span className="text-sm font-bold tracking-wider uppercase">Loading database...</span>
+                                    </div>
                                 ) : patients.length === 0 ? (
-                                    <div className="p-12 text-center text-sm text-navy-400">कोई मरीज रिकॉर्ड नहीं मिला।</div>
+                                    <div className="flex flex-col items-center justify-center h-[300px] text-navy-400">
+                                        <svg className="w-12 h-12 mb-4 text-navy-200" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                                            <path strokeLinecap="round" strokeLinejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+                                        </svg>
+                                        <span className="text-sm font-medium">कोई मरीज रिकॉर्ड नहीं मिला।</span>
+                                    </div>
                                 ) : (
                                     <table className="w-full text-left border-collapse">
                                         <thead>
@@ -154,15 +168,15 @@ export default function AdminDashboard() {
                                                     <td className="px-6 py-4 font-mono text-xs">{patient.mobile}</td>
                                                     <td className="px-6 py-4">
                                                         {patient.b2bPartner === "turf_arena" ? (
-                                                            <span className="inline-flex items-center gap-1 px-2 py-1 bg-gold-50 text-gold-700 border border-gold-200 text-[10px] font-extrabold rounded-md uppercase">
-                                                                <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gold-50 text-gold-700 border border-gold-200 text-[10px] font-extrabold rounded-md uppercase">
+                                                                <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                                                                     <circle cx="12" cy="12" r="10" />
                                                                 </svg>
                                                                 Turf Arena
                                                             </span>
                                                         ) : (
-                                                            <span className="inline-flex items-center gap-1 px-2 py-1 bg-navy-50 text-navy-600 border border-navy-200 text-[10px] font-bold rounded-md">
-                                                                <svg className="w-2.5 h-2.5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+                                                            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-navy-50 text-navy-600 border border-navy-200 text-[10px] font-bold rounded-md uppercase">
+                                                                <svg className="w-3 h-3" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                                                                     <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                                                                 </svg>
                                                                 General

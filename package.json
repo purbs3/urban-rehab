@@ -10,11 +10,12 @@
   },
   "dependencies": {
     "@daily-co/daily-js": "^0.91.0",
-    "dotenv": "17.3.1",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^17.3.1",
     "drizzle-orm": "0.45.2",
     "next": "16.2.6",
     "next-auth": "^4.24.14",
-    "pg": "8.20.0",
+    "pg": "^8.20.0",
     "qrcode.react": "^4.2.0",
     "razorpay": "^2.9.6",
     "react": "19.2.6",
@@ -22,6 +23,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.1.17",
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "22.19.15",
     "@types/pg": "8.18.0",
     "@types/qrcode.react": "^1.0.5",
@@ -31,6 +33,7 @@
     "eslint": "9.39.4",
     "eslint-config-next": "16.2.6",
     "postcss": "8.5.8",
+    "prisma": "^7.8.0",
     "tailwindcss": "4.1.17",
     "typescript": "5.9.3"
   }

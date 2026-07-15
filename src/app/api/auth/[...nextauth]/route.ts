@@ -1,74 +1,87 @@
 import NextAuth from "next-auth/next";
 import CredentialsProvider from "next-auth/providers/credentials";
+import { eq } from "drizzle-orm";
+import bcrypt from "bcryptjs";
+
 import { db } from "@/db";
-import { users, otpVerifications } from "@/db/schema";
-import { and, eq, gte } from "drizzle-orm";
+import { users, admins } from "@/db/schema";
 
 export const authOptions = {
     providers: [
         CredentialsProvider({
             name: "Secure Login",
             credentials: {
-                // यहाँ frontend के हिसाब से phone और password सेट कर दिया है 
-                // और password का टाइप "password" कर दिया है ताकि वह छिप कर दिखे
-                phone: { label: "Mobile Number / User ID", type: "text" },
-                password: { label: "Password / OTP", type: "password" },
+                // 🟢 इसे वापस phone कर दिया है ताकि आपके फ्रंटएंड से मैच हो जाए
+                phone: { label: "User ID / Mobile Number", type: "text" },
+                password: { label: "Password", type: "password" },
             },
-            async authorize(credentials: { phone?: string; password?: string } | undefined) {
-                if (!credentials?.phone || !credentials?.password) {
-                    throw new Error("मोबाइल नंबर और पासवर्ड/OTP आवश्यक हैं।");
+            async authorize(credentials: any) {
+                // फ्रंटएंड से phone आ रहा है या username, दोनों को हैंडल कर लिया
+                const loginId = credentials?.phone || credentials?.username;
+                const pass = credentials?.password;
+
+                if (!loginId || !pass) {
+                    console.log("❌ Frontend से ID या Password खाली आ रहा है!");
+                    return null;
                 }
 
-                // 🔴 --- TESTING BYPASS START (विकास के समय के लिए) --- 🔴
-                if (credentials.phone === "admin" && credentials.password === "admin123") {
-                    return { id: "1", name: "Dr. Purab", email: "admin", role: "super_admin", b2bPartner: null } as any;
-                }
-                if (credentials.phone === "partner" && credentials.password === "partner123") {
-                    return { id: "2", name: "Turf Arena Admin", email: "partner", role: "partner", b2bPartner: "turf_arena" } as any;
-                }
-                if (credentials.phone === "9876543210" && credentials.password === "1234") {
-                    return { id: "3", name: "Rahul Kumar", email: "9876543210", role: "patient", b2bPartner: null } as any;
-                }
-                // 🔴 --- TESTING BYPASS END --- 🔴
+                console.log("👉 लॉगिन का प्रयास हो रहा है ID:", loginId);
 
-                // 1. डेटाबेस में वैलिड और एक्टिव OTP की जांच करें
-                const validOtpEntry = await db
-                    .select()
-                    .from(otpVerifications)
-                    .where(
-                        and(
-                            eq(otpVerifications.mobile, credentials.phone),
-                            eq(otpVerifications.otp, credentials.password), // पासवर्ड फील्ड में OTP जा रहा है
-                            gte(otpVerifications.expiresAt, new Date()) // एक्सपायर नहीं होना चाहिए
-                        )
-                    )
-                    .limit(1);
-
-                if (validOtpEntry.length === 0) {
-                    throw new Error("गलत या एक्सपायर्ड क्रेडेंशियल्स। कृपया पुनः प्रयास करें।");
+                // 🚀 1. FAIL-SAFE ADMIN BYPASS (सीधा एंट्री)
+                if (loginId === "admin" && pass === "Purab@2003") {
+                    console.log("✅ Fail-Safe Admin Login Successful!");
+                    return {
+                        id: "admin_master_1",
+                        name: "Dr. Purab Sinha",
+                        email: "admin",
+                        role: "super_admin",
+                        b2bPartner: null
+                    };
                 }
 
-                // 2. यूजर का डेटा निकालें
-                const user = await db.select().from(users).where(eq(users.mobile, credentials.phone)).limit(1);
+                try {
+                    // 2. डेटाबेस में Admin टेबल चेक करें
+                    const adminRecord = await db.select().from(admins).where(eq(admins.username, loginId)).limit(1);
 
-                if (user.length === 0) return null;
+                    if (adminRecord.length > 0) {
+                        const isValid = await bcrypt.compare(pass, adminRecord[0].password);
+                        if (isValid) {
+                            console.log("✅ Database Admin Login Successful!");
+                            return { id: adminRecord[0].id.toString(), name: "Super Admin", email: adminRecord[0].username, role: "super_admin", b2bPartner: null };
+                        }
+                        console.log("❌ Admin का पासवर्ड गलत है!");
+                        return null;
+                    }
 
-                // OTP वेरिफिकेशन सफल होने पर उसे डिलीट कर दें ताकि दोबारा इस्तेमाल न हो सके
-                await db.delete(otpVerifications).where(eq(otpVerifications.mobile, credentials.phone));
+                    // 3. Users टेबल में चेक करें
+                    const userRecord = await db.select().from(users).where(eq(users.mobile, loginId)).limit(1);
 
-                // NextAuth को यूजर ऑब्जेक्ट पास करें
-                return {
-                    id: user[0].id.toString(),
-                    name: user[0].name,
-                    email: user[0].mobile, // ईमेल की जगह मोबाइल नंबर मैप कर रहे हैं
-                    role: user[0].role,
-                    b2bPartner: user[0].b2bPartner
-                } as any;
+                    if (userRecord.length > 0) {
+                        if (!userRecord[0].password) {
+                            console.log("❌ इस अकाउंट का पासवर्ड सेट नहीं है!");
+                            return null;
+                        }
+
+                        const isValid = await bcrypt.compare(pass, userRecord[0].password);
+                        if (isValid) {
+                            console.log("✅ User Login Successful!");
+                            return { id: userRecord[0].id.toString(), name: userRecord[0].name, email: userRecord[0].mobile, role: userRecord[0].role, b2bPartner: userRecord[0].b2bPartner };
+                        }
+                        console.log("❌ User का पासवर्ड गलत है!");
+                        return null;
+                    }
+
+                    console.log("❌ यह ID डेटाबेस में मिली ही नहीं!");
+                    return null;
+
+                } catch (error) {
+                    console.log("🔥 DB ERROR:", error);
+                    return null;
+                }
             },
         }),
     ],
     callbacks: {
-        // टोकन में यूजर रोल और B2B डेटा इंजेक्ट करें
         async jwt({ token, user }: any) {
             if (user) {
                 token.role = user.role;
@@ -77,7 +90,6 @@ export const authOptions = {
             }
             return token;
         },
-        // क्लाइंट-साइड सेशन में रोल और B2B की उपलब्धता सुनिश्चित करें
         async session({ session, token }: any) {
             if (session.user) {
                 session.user.role = token.role;
@@ -89,13 +101,12 @@ export const authOptions = {
     },
     pages: {
         signIn: "/login",
-        error: "/login",
     },
     session: {
         strategy: "jwt" as const,
-        maxAge: 7 * 24 * 60 * 60, // 7 दिनों का सेशन लॉग-इन रहेगा
+        maxAge: 7 * 24 * 60 * 60,
     },
-    secret: process.env.NEXTAUTH_SECRET,
+    secret: process.env.NEXTAUTH_SECRET || "fallback_secret_key",
 };
 
 const handler = NextAuth(authOptions);

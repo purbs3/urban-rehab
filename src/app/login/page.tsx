@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function LoginPage() {
-    // स्टेट्स और राऊटर को यहाँ डिक्लेयर करना ज़रूरी है
     const [phone, setPhone] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState("");
@@ -17,10 +16,10 @@ export default function LoginPage() {
         setLoading(true);
         setError("");
 
-        // तुम्हारे नए authOptions के हिसाब से 'mobile' और 'otp' भेजना है
+        // 🟢 बिल्कुल सही Keys जो बैकएंड को चाहिए
         const res = await signIn("credentials", {
-            mobile: phone,
-            otp: password,
+            phone: phone,       // पहले यहाँ mobile था 
+            password: password, // पहले यहाँ otp था
             redirect: false,
         });
 
@@ -91,11 +90,11 @@ export default function LoginPage() {
                             </div>
                         </div>
 
-                        {/* Password / OTP Input */}
+                        {/* Password Input */}
                         <div>
                             <div className="flex items-center justify-between mb-2">
                                 <label className="block text-[11px] font-extrabold text-navy-400 uppercase tracking-widest">
-                                    Password / OTP
+                                    Password
                                 </label>
                                 <a href="#" className="text-[10px] font-bold text-gold-600 hover:underline">Forgot?</a>
                             </div>
@@ -109,7 +108,7 @@ export default function LoginPage() {
                                     value={password}
                                     onChange={(e) => setPassword(e.target.value)}
                                     className="w-full pl-12 pr-4 py-3.5 bg-navy-50/50 border border-navy-200 rounded-xl text-sm font-medium focus:outline-none focus:border-gold-500 focus:bg-white transition-colors"
-                                    placeholder="Enter password or OTP"
+                                    placeholder="Enter password"
                                 />
                             </div>
                         </div>

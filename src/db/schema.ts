@@ -1,4 +1,4 @@
-import { pgTable, serial, text, timestamp, varchar, integer, boolean, decimal, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, serial, text, timestamp, varchar, integer, boolean, decimal, jsonb, date } from "drizzle-orm/pg-core";
 
 // ─── 1. USER & OTP AUTHENTICATION TABLES ───
 export const users = pgTable("users", {
@@ -15,6 +15,13 @@ export const otpVerifications = pgTable("otp_verifications", {
   mobile: varchar("mobile", { length: 20 }).notNull(),
   otp: varchar("otp", { length: 6 }).notNull(),
   expiresAt: timestamp("expires_at").notNull(),
+});
+
+
+export const admins = pgTable("admins", {
+  id: serial("id").primaryKey(),
+  username: text("username").unique().notNull(),
+  password: text("password").notNull(),
 });
 
 // ─── 2. LEADS (EXISTING) ───
@@ -150,5 +157,28 @@ export const chatLogs = pgTable("chat_logs", {
   sessionId: varchar("session_id", { length: 255 }).notNull(),
   userMessage: text("user_message").notNull(),
   aiResponse: text("ai_response").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// ─── 12. APPOINTMENTS ───
+export const appointments = pgTable("appointments", {
+  id: serial("id").primaryKey(),
+  mobile: varchar("mobile", { length: 20 }).notNull(), // पेशेंट को ट्रैक करने के लिए
+  mode: varchar("mode", { length: 50 }).notNull(), // home_visit, clinic, video
+  appointmentDate: date("appointment_date").notNull(),
+  appointmentTime: varchar("appointment_time", { length: 20 }).notNull(),
+  locationDetails: text("location_details"), // घर के पते के लिए
+  status: varchar("status", { length: 50 }).notNull().default("pending"), // pending, confirmed, completed, cancelled
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// ─── 13. PAYMENTS / TRANSACTIONS ───
+export const payments = pgTable("payments", {
+  id: serial("id").primaryKey(),
+  appointmentId: integer("appointment_id").references(() => appointments.id, { onDelete: "cascade" }),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  paymentStatus: varchar("payment_status", { length: 50 }).notNull().default("pending"), // pending, paid, failed
+  razorpayOrderId: varchar("razorpay_order_id", { length: 255 }),
+  razorpayPaymentId: varchar("razorpay_payment_id", { length: 255 }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
