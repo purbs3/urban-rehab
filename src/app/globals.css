@@ -329,3 +329,89 @@ html {
     transform: scale(1.1);
   }
 }
+/* Urban Rehab homepage design */
+.rehab-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0b1427;
+}
+
+.rehab-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      #0b1427 4%,
+      rgb(11 20 39 / 94%) 34%,
+      rgb(11 20 39 / 50%) 70%,
+      rgb(11 20 39 / 76%)
+    ),
+    url("https://images.pexels.com/photos/4506169/pexels-photo-4506169.jpeg?auto=compress&cs=tinysrgb&w=1440")
+      center 39% / cover no-repeat;
+}
+
+.rehab-hero-stats {
+  width: fit-content;
+  padding-block: 0.9rem;
+  border-block: 1px solid rgb(216 226 240 / 22%);
+}
+
+.rehab-hero-booking {
+  scroll-margin-top: 7.25rem;
+}
+
+.rehab-hero-booking > div {
+  background: #111d34;
+  border: 1px solid rgb(245 226 158 / 28%);
+  box-shadow: 0 22px 65px rgb(3 8 19 / 38%);
+}
+
+.rehab-hero-booking :is(input, select) {
+  min-height: 46px;
+}
+
+.rehab-hero-booking input::placeholder {
+  color: #b0c4e0;
+}
+
+.rehab-nav {
+  border-bottom-color: rgb(216 226 240 / 15%);
+}
+
+.rehab-home section h2 {
+  text-wrap: balance;
+  letter-spacing: -0.035em;
+}
+
+.rehab-home :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid #b58a21;
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .rehab-hero::before {
+    background-image:
+      linear-gradient(180deg, rgb(11 20 39 / 80%), #0b1427 70%),
+      url("https://images.pexels.com/photos/4506169/pexels-photo-4506169.jpeg?auto=compress&cs=tinysrgb&w=720");
+    background-position: center, center top;
+    background-size: cover, auto 65%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rehab-home *,
+  .rehab-home *::before,
+  .rehab-home *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
