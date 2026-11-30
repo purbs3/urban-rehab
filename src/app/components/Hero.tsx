@@ -1,106 +1,97 @@
 import HeroForm from "./HeroForm";
 
+const stats = [
+  { value: "5,000+", label: "Lives Restored" },
+  { value: "15+", label: "Expert Therapists" },
+  { value: "4.9", label: "Google Rating", star: true },
+];
+
+const partners = ["Turf Arena", "NPRC Global", "Bihar Athletes"];
+
+const heroPhoto =
+  "https://images.pexels.com/photos/4506169/pexels-photo-4506169.jpeg?auto=compress&cs=tinysrgb&w=1440";
+
 export default function Hero() {
   return (
-    <section className="relative min-h-screen bg-navy-900 overflow-hidden pt-24">
-      {/* ─── Background layers ─── */}
-      <div className="absolute inset-0 pointer-events-none">
-        {/* Radial glow top-right */}
-        <div className="absolute -top-32 -right-32 w-[700px] h-[700px] bg-gradient-to-bl from-gold-400/[0.07] via-gold-500/[0.03] to-transparent rounded-full blur-3xl" />
-        {/* Radial glow bottom-left */}
-        <div className="absolute -bottom-40 -left-40 w-[500px] h-[500px] bg-gradient-to-tr from-navy-600/25 to-transparent rounded-full blur-3xl" />
-        {/* Center subtle glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-gold-500/[0.02] rounded-full blur-3xl" />
-        {/* Grid pattern */}
-        <div
-          className="absolute inset-0 opacity-[0.025]"
-          style={{
-            backgroundImage:
-              "linear-gradient(rgba(255,255,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.12) 1px, transparent 1px)",
-            backgroundSize: "72px 72px",
-          }}
-        />
-      </div>
+    <section
+      aria-labelledby="hero-title"
+      className="relative isolate overflow-hidden border-b border-navy-700 bg-navy-950 pt-24"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-[center_top] opacity-35 lg:bg-[center_40%] lg:opacity-60"
+        style={{ backgroundImage: `url("${heroPhoto}")` }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-navy-950/55 via-navy-950/85 to-navy-950 lg:bg-gradient-to-r lg:from-navy-950 lg:via-navy-950/85 lg:to-navy-950/45"
+      />
 
-      {/* ─── Main content ─── */}
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          {/* ─── Left: Copy (7 cols) ─── */}
-          <div className="lg:col-span-7 fade-in-up">
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-2 bg-gold-400/[0.08] border border-gold-400/20 rounded-full mb-8 shimmer-gold">
-              <span className="w-1.5 h-1.5 bg-gold-400 rounded-full" />
-              <span className="text-gold-300 text-xs font-bold tracking-[0.15em] uppercase">
-                Patna&apos;s #1 Advanced Rehab Centre
-              </span>
-            </div>
-
-            {/* H1 */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl xl:text-7xl font-extrabold font-serif leading-[1.08] mb-7 tracking-tight">
-              <span className="text-white block">Premium Care.</span>
-              <span className="text-gold-gradient block mt-1">Anywhere.</span>
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-base sm:text-lg lg:text-xl text-navy-200/90 leading-relaxed mb-10 max-w-[540px]">
-              Expert Physiotherapy &amp; Advanced Rehabilitation in Patna — delivered at your{" "}
-              <span className="text-white font-semibold">Home</span>, in our{" "}
-              <span className="text-white font-semibold">Clinic</span>, or via{" "}
-              <span className="text-white font-semibold">Video Call</span>. Clinical excellence, zero compromise.
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+        <div className="grid items-center gap-9 lg:grid-cols-12 lg:gap-12">
+          <div className="min-w-0 lg:col-span-7">
+            <p className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-gold-400/25 bg-gold-400/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.16em] text-gold-300">
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-gold-400"
+              />
+              Physiotherapy in Patna
             </p>
 
-            {/* ─── Stats row ─── */}
-            <div className="flex flex-wrap gap-x-10 gap-y-4 mb-10">
-              {[
-                { value: "5,000+", label: "Lives Restored" },
-                { value: "15+", label: "Expert Therapists" },
-                { value: "4.9", label: "Google Rating", star: true },
-              ].map((stat) => (
-                <div key={stat.label} className="count-in">
-                  <div className="flex items-baseline gap-1">
-                    <span className="text-3xl sm:text-4xl font-extrabold text-gold-400 font-serif tracking-tight">
-                      {stat.value}
-                    </span>
-                    {stat.star && <span className="text-gold-400 text-lg">★</span>}
-                  </div>
-                  <span className="text-navy-300/80 text-xs font-medium tracking-wide uppercase mt-1 block">
-                    {stat.label}
-                  </span>
+            <h1
+              id="hero-title"
+              className="mb-5 font-serif text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl xl:text-7xl"
+            >
+              <span className="block text-white">Premium Care.</span>
+              <span className="text-gold-gradient mt-1 block">Anywhere.</span>
+            </h1>
+
+            <p className="mb-7 max-w-lg text-base leading-relaxed text-navy-100 sm:text-lg">
+              Expert physiotherapy and advanced rehabilitation in Patna.
+              Request a <span className="font-semibold text-white">home visit</span>{" "}
+              and our team will contact you to discuss your needs.
+            </p>
+
+            <dl className="mb-6 grid max-w-lg grid-cols-3 gap-2 border-y border-white/15 py-4 sm:gap-5">
+              {stats.map(({ value, label, star }) => (
+                <div key={label} className="flex min-w-0 flex-col-reverse gap-1">
+                  <dt className="text-[11px] leading-snug text-navy-100 sm:text-xs">
+                    {label}
+                  </dt>
+                  <dd className="font-serif text-2xl font-bold text-gold-300 tabular-nums sm:text-4xl">
+                    {value}
+                    {star && (
+                      <span aria-hidden="true" className="ml-1 text-sm">
+                        ★
+                      </span>
+                    )}
+                  </dd>
                 </div>
               ))}
-            </div>
+            </dl>
 
-            {/* ─── Trust row ─── */}
-            <div className="flex items-center gap-5 flex-wrap">
-              <span className="text-navy-500 text-[11px] font-bold tracking-[0.2em] uppercase">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="mr-1 text-xs font-semibold text-navy-100">
                 Trusted by
               </span>
-              {["Turf Arena", "NPRC Global", "Bihar Athletes"].map((name, i) => (
-                <span key={name} className="flex items-center gap-3">
-                  <span className="px-3 py-1.5 bg-navy-800/60 border border-navy-700/40 rounded-lg text-navy-300 text-xs font-semibold">
-                    {name}
-                  </span>
-                  {i < 2 && <span className="w-px h-4 bg-navy-700/40 hidden sm:block" />}
+              {partners.map((name) => (
+                <span
+                  key={name}
+                  className="rounded-lg border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-medium text-navy-100"
+                >
+                  {name}
                 </span>
               ))}
             </div>
           </div>
 
-          {/* ─── Right: Form (5 cols) ─── */}
-          <div className="lg:col-span-5 fade-in-up" style={{ animationDelay: "0.15s" }}>
+          <div
+            id="hero-form"
+            className="min-w-0 scroll-mt-28 overflow-hidden rounded-3xl border border-gold-400/25 bg-navy-800 shadow-2xl shadow-black/40 lg:col-span-5 lg:scroll-mt-32"
+          >
             <HeroForm />
           </div>
         </div>
-      </div>
-
-      {/* ─── Bottom wave divider ─── */}
-      <div className="absolute bottom-0 left-0 right-0 pointer-events-none">
-        <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full block" preserveAspectRatio="none">
-          <path
-            d="M0 100L60 88C120 76 240 52 360 44C480 36 600 44 720 52C840 60 960 68 1080 64C1200 60 1320 44 1380 36L1440 28V100H0Z"
-            fill="white"
-          />
-        </svg>
       </div>
     </section>
   );
